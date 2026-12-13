@@ -17,6 +17,14 @@ jobs:
       run:
         working-directory: mobile
     steps:
+      # The hosted runner was shut down mid-compile; give it more headroom.
+      - name: Free disk space and add swap
+        working-directory: .
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL"
+          sudo fallocate -l 8G /extra-swap && sudo chmod 600 /extra-swap && sudo mkswap /extra-swap && sudo swapon /extra-swap
+          df -h / && free -h
+
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -86,10 +94,12 @@ jobs:
         run: rm -rf android/app/build/generated/
 
       - name: Build arm64 APK with Gradle
+        env:
+          CMAKE_BUILD_PARALLEL_LEVEL: 2
         run: |
           cd android && chmod +x gradlew
           set -o pipefail
-          ./gradlew assembleRelease --console=plain -PreactNativeArchitectures=arm64-v8a | tee ../../gradle-build.log
+          ./gradlew assembleRelease --console=plain -PreactNativeArchitectures=arm64-v8a -Dorg.gradle.workers.max=2 | tee ../../gradle-build.log
 
       # The patch only matters if `expo-blur` is compiled from source instead
       # of its prebuilt AAR.
