@@ -11,6 +11,7 @@ import { usePreferenceStore } from "~/stores/Preference/store";
 
 import { getImageUri } from "~/lib/file-system";
 import type { Maybe } from "~/utils/types";
+import { AtmosphereCanvas } from "./AtmosphereCanvas";
 import { AtmosphereSubtreeContext } from "./store";
 import { deriveAndSetAtmosphereColors } from "./util";
 
@@ -55,6 +56,8 @@ export function AtmosphereBackground(props: {
           }}
           className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 ltr:left-1/2 rtl:right-1/2"
         />
+        {/* Atmo Engine-style effect; the image above remains as a fallback. */}
+        <AtmosphereCanvas key={imgSrc} uri={imgSrc} />
         {props.children}
       </ScopedTheme>
     </AtmosphereSubtreeContext>
