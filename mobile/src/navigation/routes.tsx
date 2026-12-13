@@ -24,6 +24,7 @@ import { StyleSheet } from "react-native";
 import { PortalHost as TeleportHost } from "react-native-teleport";
 
 import { MediaOverlayProvider } from "~/_next/features/media/modules/overlay";
+import { FrostTarget } from "~/modules/customization/frost";
 import Artist from "~/_next/app/artist/[id]";
 import { artistQuery } from "~/_next/app/artist/[id]/_loader";
 import ArtistTopTracks from "~/_next/app/artist/[id]/top-tracks";
@@ -244,7 +245,7 @@ export const RootStack = createNativeStackNavigator({
   initialRouteName: "HomeScreens",
   layout: ({ children }) => (
     <MediaOverlayProvider>
-      {children}
+      <FrostTarget>{children}</FrostTarget>
       <BottomActions />
       <TrackSheet />
       <ArtistsSheet />

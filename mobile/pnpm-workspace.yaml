@@ -12,6 +12,7 @@ allowBuilds:
   unrs-resolver: false
 
 patchedDependencies:
+  expo-blur: patches/expo-blur.patch
   "@legendapp/list": patches/@legendapp__list.patch
   react-native-gesture-handler: patches/react-native-gesture-handler.patch
   react-native-material-palette: patches/react-native-material-palette.patch

@@ -34,6 +34,8 @@ import {
   NextButton,
   PreviousButton,
 } from "~/modules/media/components/MediaControls";
+import { AtmosphereSubtreeContext } from "~/modules/customization/atmosphere/store";
+import { FrostBackdrop } from "~/modules/customization/frost";
 import { MediaImage } from "~/modules/media/components/MediaImage";
 
 /**
@@ -98,8 +100,11 @@ export function MiniPlayer() {
         entering={SlideInDown}
         exiting={SlideOutDown}
         style={animatedStyles}
-        className="z-10 w-full overflow-hidden rounded-full bg-surfaceContainerLowest"
+        className="z-10 w-full overflow-hidden rounded-full"
       >
+        <FrostBackdrop />
+        {/* Disables opaque scroll shadows that would cover the frosted glass. */}
+        <AtmosphereSubtreeContext value>
         <Ripple
           onPress={() => navigation.navigate("NowPlaying")}
           className="relative h-14 flex-row gap-0 px-1"
@@ -117,7 +122,7 @@ export function MiniPlayer() {
             onSwipeLeft={PlaybackControls.next}
             onSwipeRight={PlaybackControls.prev}
             wrapperClassName="shrink grow justify-center overflow-hidden"
-            className="w-full shrink bg-surfaceContainerLowest px-1.5"
+            className="w-full shrink px-1.5"
           >
             <Marquee color="surfaceContainerLowest">
               <StyledText className="text-sm">{track.name}</StyledText>
@@ -146,6 +151,7 @@ export function MiniPlayer() {
 
           <TrackProgress duration={track.duration} />
         </Ripple>
+        </AtmosphereSubtreeContext>
       </Animated.View>
     </GestureDetector>
   );

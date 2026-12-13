@@ -24,9 +24,11 @@ import { cn } from "~/lib/style";
 import { capitalize } from "~/utils/string";
 import { FlatList, useFlatListRef } from "~/components/Base/List";
 import { Pressable } from "~/components/Base/Pressable";
-import { FilledIconButton } from "~/components/Form/Button/Icon";
+import { IconButton } from "~/components/Form/Button/Icon";
 import { HorizontalScrollGradient } from "~/components/Gradient";
 import { TStyledText } from "~/components/Typography/StyledText";
+import { AtmosphereSubtreeContext } from "~/modules/customization/atmosphere/store";
+import { FrostBackdrop } from "~/modules/customization/frost";
 import type { Tab } from "~/stores/Preference/types";
 
 export function SearchButton() {
@@ -36,13 +38,16 @@ export function SearchButton() {
     <Animated.View
       entering={OnRTL.decide(SlideInRight, SlideInLeft)}
       exiting={OnRTL.decide(SlideOutRight, SlideOutLeft)}
+      className="overflow-hidden rounded-full"
     >
-      <FilledIconButton
+      <FrostBackdrop />
+      <IconButton
         icon="search"
         accessibilityLabel={t("feat.search.title")}
         onPress={() => navigation.navigate("Search")}
         size="lg"
         className="size-14"
+        _fullRipple
       />
     </Animated.View>
   );
@@ -56,14 +61,16 @@ export function SettingsButton() {
     <Animated.View
       entering={OnRTL.decide(SlideInLeft, SlideInRight)}
       exiting={OnRTL.decide(SlideOutLeft, SlideOutRight)}
-      className="relative"
+      className="relative overflow-hidden rounded-full"
     >
-      <FilledIconButton
+      <FrostBackdrop />
+      <IconButton
         icon="settings"
         accessibilityLabel={t("term.settings")}
         onPress={() => navigation.navigate("Settings")}
         size="lg"
         className="size-14"
+        _fullRipple
       />
       {hasNewUpdate && (
         <View className="absolute top-3 right-3 size-2 rounded-full bg-primary" />
@@ -99,12 +106,15 @@ export function Navbar() {
   }, [listRef, activeIndex, mounted]);
 
   return (
+    // Disables opaque scroll shadows that would cover the frosted glass.
+    <AtmosphereSubtreeContext value>
     <HorizontalScrollGradient
       entering={SlideInDown}
       exiting={SlideOutDown}
       color="surfaceContainerLowest"
-      className="h-14 w-full shrink grow overflow-hidden rounded-full bg-surfaceContainerLowest"
+      className="h-14 w-full shrink grow overflow-hidden rounded-full"
     >
+      <FrostBackdrop />
       <FlatList
         ref={listRef}
         onLayout={() => setMounted(true)}
@@ -132,6 +142,7 @@ export function Navbar() {
         contentContainerClassName="gap-4 px-4"
       />
     </HorizontalScrollGradient>
+    </AtmosphereSubtreeContext>
   );
 }
 
