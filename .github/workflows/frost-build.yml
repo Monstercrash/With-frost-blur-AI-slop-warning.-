@@ -31,9 +31,11 @@ jobs:
           node-version-file: mobile/.nvmrc
 
       - name: Change global yarn version
+        # Only the yarn shim (needed to prepare git-hosted packages), so the
+        # pnpm from `pnpm/action-setup` stays in charge and no frozen install
+        # runs before dependencies are updated.
         run: |
-          corepack enable
-          corepack use pnpm@latest-11
+          corepack enable yarn
           corepack prepare yarn@4.13.0 --activate
 
       # `expo-blur` was added without regenerating the lockfile locally.
