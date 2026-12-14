@@ -38,15 +38,22 @@ type BlurTargetRef = React.RefObject<ComponentRef<typeof View> | null>;
 
 const FrostTargetContext = createContext<BlurTargetRef | null>(null);
 
+/**
+ * Shares the blur target with `<FrostBackdrop />`s. Must wrap both the
+ * `<FrostTarget />` and the frosted surfaces (which are its siblings).
+ */
+export function FrostProvider({ children }: { children: React.ReactNode }) {
+  const targetRef = useRef<ComponentRef<typeof View>>(null);
+  return <FrostTargetContext value={targetRef}>{children}</FrostTargetContext>;
+}
+
 /** Wraps the content that frosted surfaces rendered outside of it will blur. */
 export function FrostTarget({ children }: { children: React.ReactNode }) {
-  const targetRef = useRef<ComponentRef<typeof View>>(null);
+  const targetRef = use(FrostTargetContext);
   return (
-    <FrostTargetContext value={targetRef}>
-      <BlurTargetView ref={targetRef} style={styles.fill}>
-        {children}
-      </BlurTargetView>
-    </FrostTargetContext>
+    <BlurTargetView ref={targetRef ?? undefined} style={styles.fill}>
+      {children}
+    </BlurTargetView>
   );
 }
 //#endregion
